@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Local build and package artifacts
+node_modules/
+dist/
+*.zip
+
+# Editor files
+.idea/
+.vscode/
+*.swp
+*~

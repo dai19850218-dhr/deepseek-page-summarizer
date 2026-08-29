@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeepSeek 网页摘要设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header>
+        <p class="eyebrow">CHROME EXTENSION</p>
+        <h1>DeepSeek 网页摘要</h1>
+        <p class="intro">保存设置后，打开任意普通网页并点击扩展图标，摘要会显示在页面顶部。</p>
+      </header>
+
+      <form id="settings-form">
+        <label for="api-key">DeepSeek API Key</label>
+        <div class="key-row">
+          <input
+            id="api-key"
+            name="apiKey"
+            type="password"
+            placeholder="sk-..."
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <button id="toggle-key" class="secondary" type="button">显示</button>
+        </div>
+        <p class="hint">Key 只保存在本机 Chrome 的扩展存储中，不写入扩展源码。</p>
+
+        <label for="model">模型名称</label>
+        <input id="model" name="model" type="text" spellcheck="false" />
+        <p class="hint">默认使用 deepseek-v4-flash。如 API 提示模型不存在，可在这里更换为账户当前可用的模型名。</p>
+
+        <div class="grid">
+          <div>
+            <label for="summary-language">摘要语言</label>
+            <select id="summary-language" name="summaryLanguage">
+              <option value="auto">跟随网页</option>
+              <option value="zh-CN">简体中文</option>
+              <option value="zh-TW">繁體中文</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div>
+            <label for="max-chars">最大正文字符数</label>
+            <input
+              id="max-chars"
+              name="maxChars"
+              type="number"
+              min="2000"
+              max="50000"
+              step="1000"
+            />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="submit">保存设置</button>
+          <button id="test-connection" class="secondary" type="button">测试连接</button>
+          <button id="clear-key" class="danger" type="button">清除 Key</button>
+        </div>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <aside class="notice">
+        <strong>隐私提醒</strong>
+        <p>点击扩展图标时，当前页面提取出的正文会发送给 DeepSeek API。请勿在包含密码、公司机密、个人资料或其他敏感内容的页面上使用。</p>
+      </aside>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>
